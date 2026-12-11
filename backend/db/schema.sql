@@ -44,20 +44,22 @@ CREATE TABLE IF NOT EXISTS workflow_runs (
     recommended_decision IS NULL OR recommended_decision IN (
       'APPROVE',
       'REJECT',
-      'ESCALATE',
-      'REQUEST_MORE_INFO'
+      'REFER_FOR_MANUAL_REVIEW'
     )
   ),
   final_decision TEXT CHECK (
     final_decision IS NULL OR final_decision IN (
       'APPROVE',
       'REJECT',
-      'ESCALATE',
-      'REQUEST_MORE_INFO'
+      'REFER_FOR_MANUAL_REVIEW'
     )
   ),
   risk_level TEXT CHECK (
     risk_level IS NULL OR risk_level IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')
+  ),
+  confidence REAL CHECK (confidence IS NULL OR (confidence >= 0.0 AND confidence <= 1.0)),
+  policy_action TEXT CHECK (
+    policy_action IS NULL OR policy_action IN ('AUTO_EXECUTE', 'REQUIRE_HUMAN_APPROVAL')
   ),
   summary TEXT,
   error_message TEXT,
@@ -72,12 +74,13 @@ CREATE TABLE IF NOT EXISTS agent_traces (
   workflow_run_id TEXT NOT NULL REFERENCES workflow_runs(id) ON DELETE CASCADE,
   case_id TEXT NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
   step_order INTEGER NOT NULL,
+  attempt INTEGER NOT NULL DEFAULT 1,
   agent_name TEXT NOT NULL CHECK (
     agent_name IN (
-      'INTAKE_VALIDATION_AGENT',
-      'DOCUMENT_VERIFICATION_AGENT',
-      'RISK_COMPLIANCE_AGENT',
-      'DECISION_SYNTHESIS_AGENT'
+      'DocumentCompletenessAgent',
+      'IdentityConsistencyAgent',
+      'RiskIndicatorAgent',
+      'RecommendationAgent'
     )
   ),
   status TEXT NOT NULL CHECK (status IN ('STARTED', 'COMPLETED', 'FAILED')),

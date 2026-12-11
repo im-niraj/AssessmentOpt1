@@ -217,16 +217,15 @@ export type RiskLevel = z.infer<typeof RiskLevelSchema>;
 export const RecommendedDecisionSchema = z.enum([
   'APPROVE',
   'REJECT',
-  'ESCALATE',
-  'REQUEST_MORE_INFO',
+  'REFER_FOR_MANUAL_REVIEW',
 ]);
 export type RecommendedDecision = z.infer<typeof RecommendedDecisionSchema>;
 
 export const AgentNameSchema = z.enum([
-  'INTAKE_VALIDATION_AGENT',
-  'DOCUMENT_VERIFICATION_AGENT',
-  'RISK_COMPLIANCE_AGENT',
-  'DECISION_SYNTHESIS_AGENT',
+  'DocumentCompletenessAgent',
+  'IdentityConsistencyAgent',
+  'RiskIndicatorAgent',
+  'RecommendationAgent',
 ]);
 export type AgentName = z.infer<typeof AgentNameSchema>;
 
@@ -244,6 +243,112 @@ export const AgentFindingSchema = z.object({
 });
 export type AgentFinding = z.infer<typeof AgentFindingSchema>;
 
+// ============================================================================
+// Specialized Agent Output Contracts
+// ============================================================================
+
+export const ProblematicDocumentSchema = z.object({
+  documentId: z.string().min(1),
+  type: SupportingDocumentTypeSchema,
+  status: SupportingDocumentStatusSchema,
+  reason: z.string().min(1),
+});
+export type ProblematicDocument = z.infer<typeof ProblematicDocumentSchema>;
+
+export const DocumentCompletenessOutputSchema = z.object({
+  passed: z.boolean(),
+  completenessScore: z.number().min(0).max(1),
+  requiredDocuments: z.array(SupportingDocumentTypeSchema),
+  missingDocuments: z.array(SupportingDocumentTypeSchema),
+  problematicDocuments: z.array(ProblematicDocumentSchema),
+  findings: z.array(AgentFindingSchema),
+  confidence: z.number().min(0).max(1),
+  summary: z.string().min(1),
+});
+export type DocumentCompletenessOutput = z.infer<typeof DocumentCompletenessOutputSchema>;
+
+export const IdentityConsistencyOutputSchema = z.object({
+  passed: z.boolean(),
+  isExpired: z.boolean(),
+  hasMismatch: z.boolean(),
+  mismatchedFields: z.array(z.string()),
+  findings: z.array(AgentFindingSchema),
+  confidence: z.number().min(0).max(1),
+  summary: z.string().min(1),
+});
+export type IdentityConsistencyOutput = z.infer<typeof IdentityConsistencyOutputSchema>;
+
+export const RiskIndicatorOutputSchema = z.object({
+  riskLevel: RiskLevelSchema,
+  riskScore: z.number().min(0).max(100),
+  flags: z.array(z.string()),
+  requiresEnhancedDueDiligence: z.boolean(),
+  findings: z.array(AgentFindingSchema),
+  confidence: z.number().min(0).max(1),
+  summary: z.string().min(1),
+});
+export type RiskIndicatorOutput = z.infer<typeof RiskIndicatorOutputSchema>;
+
+export const RecommendationOutputSchema = z.object({
+  decision: RecommendedDecisionSchema,
+  riskLevel: RiskLevelSchema,
+  rationale: z.string().min(1),
+  confidence: z.number().min(0).max(1),
+  keyExceptions: z.array(z.string()),
+  findings: z.array(AgentFindingSchema),
+});
+export type RecommendationOutput = z.infer<typeof RecommendationOutputSchema>;
+
+// ============================================================================
+// Policy Gate & API Request/Response Schemas
+// ============================================================================
+
+export const PolicyGateActionSchema = z.enum([
+  'AUTO_EXECUTE',
+  'REQUIRE_HUMAN_APPROVAL',
+]);
+export type PolicyGateAction = z.infer<typeof PolicyGateActionSchema>;
+
+export const PolicyGateDecisionSchema = z.object({
+  action: PolicyGateActionSchema,
+  executableDecision: RecommendedDecisionSchema.nullable(),
+  nextWorkflowStatus: z.enum(['COMPLETED', 'AWAITING_HUMAN_APPROVAL']),
+  reason: z.string().min(1),
+  checks: z.object({
+    autonomyMode: AutonomyModeSchema,
+    isApproveRecommendation: z.boolean(),
+    isLowRisk: z.boolean(),
+    zeroFailuresAndExceptions: z.boolean(),
+    meetsConfidenceThreshold: z.boolean(),
+  }),
+});
+export type PolicyGateDecision = z.infer<typeof PolicyGateDecisionSchema>;
+
+export const CreateOnboardingCaseInputSchema = z.object({
+  id: z.string().min(1).optional(),
+  caseNumber: z.string().min(1).optional(),
+  customerProfile: CustomerProfileSchema,
+  identityDetails: IdentityDetailsSchema,
+  addressDetails: AddressDetailsSchema,
+  employmentInfo: EmploymentCompanyInfoSchema,
+  supportingDocuments: z.array(SupportingDocumentSchema),
+  basicRiskIndicators: BasicRiskIndicatorsSchema,
+});
+export type CreateOnboardingCaseInput = z.infer<typeof CreateOnboardingCaseInputSchema>;
+
+export const StartReviewRequestSchema = z.object({
+  autonomyMode: AutonomyModeSchema.default('HUMAN_APPROVAL_REQUIRED'),
+  simulateFailureAgent: AgentNameSchema.optional(),
+});
+export type StartReviewRequest = z.infer<typeof StartReviewRequestSchema>;
+
+export const HumanDecisionRequestSchema = z.object({
+  decision: RecommendedDecisionSchema,
+  reviewerId: z.string().min(1).default('compliance-officer'),
+  notes: z.string().optional(),
+});
+export type HumanDecisionRequest = z.infer<typeof HumanDecisionRequestSchema>;
+
 export const WorkflowRunSchema = z.object({
   id: z.string().min(1),
   caseId: z.string().min(1),
@@ -252,6 +357,8 @@ export const WorkflowRunSchema = z.object({
   recommendedDecision: RecommendedDecisionSchema.nullable(),
   finalDecision: RecommendedDecisionSchema.nullable(),
   riskLevel: RiskLevelSchema.nullable(),
+  confidence: z.number().min(0).max(1).nullable(),
+  policyAction: PolicyGateActionSchema.nullable(),
   summary: z.string().nullable(),
   errorMessage: z.string().nullable(),
   startedAt: IsoDateTimeSchema.nullable(),
@@ -266,6 +373,7 @@ export const AgentTraceSchema = z.object({
   workflowRunId: z.string().min(1),
   caseId: z.string().min(1),
   stepOrder: z.number().int().nonnegative(),
+  attempt: z.number().int().positive(),
   agentName: AgentNameSchema,
   status: AgentTraceStatusSchema,
   input: z.record(z.unknown()),
