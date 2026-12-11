@@ -1,0 +1,270 @@
+[
+  {
+    "id": "case_clean_001",
+    "caseNumber": "ONB-2026-0001",
+    "status": "NEW",
+    "createdAt": "2026-12-01T09:15:00Z",
+    "updatedAt": "2026-12-01T09:15:00Z",
+    "customerProfile": {
+      "firstName": "Maya",
+      "lastName": "Lin",
+      "dateOfBirth": "1992-04-18",
+      "email": "maya.lin@example.com",
+      "phone": "+1-415-555-0142",
+      "nationality": "US",
+      "countryOfResidence": "US",
+      "customerType": "INDIVIDUAL"
+    },
+    "identityDetails": {
+      "documentType": "PASSPORT",
+      "documentNumber": "US549281734",
+      "issuingCountry": "US",
+      "issueDate": "2022-05-10",
+      "expiryDate": "2032-05-09",
+      "fullNameOnDocument": "Maya Lin",
+      "dateOfBirthOnDocument": "1992-04-18",
+      "taxId": "XXX-XX-4812"
+    },
+    "addressDetails": {
+      "line1": "742 Valencia Street",
+      "line2": "Apt 4B",
+      "city": "San Francisco",
+      "stateOrProvince": "CA",
+      "postalCode": "94110",
+      "country": "US",
+      "residencySince": "2021-08-01",
+      "proofOfAddressType": "UTILITY_BILL"
+    },
+    "employmentInfo": {
+      "employmentStatus": "EMPLOYED",
+      "occupation": "Staff Software Engineer",
+      "employerOrCompanyName": "Northstar Cloud Systems Inc.",
+      "industry": "Technology",
+      "annualIncomeUsd": 185000,
+      "sourceOfFunds": "Salaried Employment Income",
+      "expectedMonthlyVolumeUsd": 8500
+    },
+    "supportingDocuments": [
+      {
+        "id": "doc_001_id",
+        "type": "GOVERNMENT_ID",
+        "fileName": "maya_lin_us_passport.pdf",
+        "status": "PROVIDED",
+        "uploadedAt": "2026-12-01T09:12:00Z",
+        "extractedName": "Maya Lin",
+        "extractedDocumentNumber": "US549281734",
+        "notes": "High-resolution scan; MRZ verified."
+      },
+      {
+        "id": "doc_001_poa",
+        "type": "PROOF_OF_ADDRESS",
+        "fileName": "maya_lin_pge_bill_2026_11.pdf",
+        "status": "PROVIDED",
+        "uploadedAt": "2026-12-01T09:13:00Z",
+        "extractedName": "Maya Lin",
+        "notes": "Issued within last 30 days; address matches application."
+      },
+      {
+        "id": "doc_001_income",
+        "type": "PROOF_OF_INCOME",
+        "fileName": "maya_lin_paystub_2026_11.pdf",
+        "status": "PROVIDED",
+        "uploadedAt": "2026-12-01T09:14:00Z",
+        "extractedName": "Maya Lin",
+        "notes": "Matches employer Northstar Cloud Systems Inc."
+      },
+      {
+        "id": "doc_001_selfie",
+        "type": "SELFIE_VERIFICATION",
+        "fileName": "maya_lin_liveness.jpg",
+        "status": "PROVIDED",
+        "uploadedAt": "2026-12-01T09:14:30Z",
+        "notes": "Liveness check passed."
+      }
+    ],
+    "basicRiskIndicators": {
+      "pepStatus": false,
+      "sanctionsHit": false,
+      "adverseMediaHit": false,
+      "highRiskJurisdiction": false,
+      "cashIntensiveBusiness": false,
+      "declaredRiskTier": "LOW",
+      "watchlistsCheckedAt": "2026-12-01T09:15:00Z"
+    }
+  },
+  {
+    "id": "case_mismatch_002",
+    "caseNumber": "ONB-2026-0002",
+    "status": "NEW",
+    "createdAt": "2026-12-02T14:30:00Z",
+    "updatedAt": "2026-12-02T14:30:00Z",
+    "customerProfile": {
+      "firstName": "Daniel",
+      "lastName": "Okafor",
+      "dateOfBirth": "1989-07-14",
+      "email": "daniel.okafor@example.co.uk",
+      "phone": "+44-20-7946-0821",
+      "nationality": "GB",
+      "countryOfResidence": "GB",
+      "customerType": "INDIVIDUAL"
+    },
+    "identityDetails": {
+      "documentType": "DRIVERS_LICENSE",
+      "documentNumber": "DL-9948201",
+      "issuingCountry": "GB",
+      "issueDate": "2020-06-15",
+      "expiryDate": "2030-06-14",
+      "fullNameOnDocument": "Dan M. Okafor-Smith",
+      "dateOfBirthOnDocument": "1989-07-24",
+      "taxId": "UTR-8834219023"
+    },
+    "addressDetails": {
+      "line1": "28 Bishopsgate Road",
+      "city": "London",
+      "postalCode": "EC2N 4BQ",
+      "country": "GB",
+      "residencySince": "2023-02-10"
+    },
+    "employmentInfo": {
+      "employmentStatus": "SELF_EMPLOYED",
+      "occupation": "Independent IT Consultant",
+      "employerOrCompanyName": "Okafor Advisory Services",
+      "industry": "Management Consulting",
+      "annualIncomeUsd": 115000,
+      "sourceOfFunds": "Consulting Retainers",
+      "expectedMonthlyVolumeUsd": 14000
+    },
+    "supportingDocuments": [
+      {
+        "id": "doc_002_id",
+        "type": "GOVERNMENT_ID",
+        "fileName": "okafor_drivers_license_scan.jpg",
+        "status": "MISMATCH",
+        "uploadedAt": "2026-12-02T14:25:00Z",
+        "extractedName": "Dan M. Okafor-Smith",
+        "extractedDocumentNumber": "DL-9948210",
+        "notes": "Extracted name, DOB, and document number do not match applicant submission."
+      },
+      {
+        "id": "doc_002_poa",
+        "type": "PROOF_OF_ADDRESS",
+        "status": "MISSING",
+        "notes": "Applicant did not upload a recent utility bill or bank statement."
+      },
+      {
+        "id": "doc_002_income",
+        "type": "PROOF_OF_INCOME",
+        "status": "MISSING",
+        "notes": "Self-employment income verification or tax return not provided."
+      },
+      {
+        "id": "doc_002_selfie",
+        "type": "SELFIE_VERIFICATION",
+        "fileName": "okafor_selfie.jpg",
+        "status": "PROVIDED",
+        "uploadedAt": "2026-12-02T14:28:00Z",
+        "notes": "Selfie uploaded; pending ID reconciliation."
+      }
+    ],
+    "basicRiskIndicators": {
+      "pepStatus": false,
+      "sanctionsHit": false,
+      "adverseMediaHit": false,
+      "highRiskJurisdiction": false,
+      "cashIntensiveBusiness": false,
+      "declaredRiskTier": "MEDIUM",
+      "watchlistsCheckedAt": "2026-12-02T14:30:00Z"
+    }
+  },
+  {
+    "id": "case_highrisk_003",
+    "caseNumber": "ONB-2026-0003",
+    "status": "NEW",
+    "createdAt": "2026-12-03T11:05:00Z",
+    "updatedAt": "2026-12-03T11:05:00Z",
+    "customerProfile": {
+      "firstName": "Viktor",
+      "lastName": "Petrov",
+      "dateOfBirth": "1968-11-03",
+      "email": "v.petrov@meridian-commodities.example",
+      "phone": "+357-22-555-0199",
+      "nationality": "CY",
+      "countryOfResidence": "CY",
+      "customerType": "BUSINESS"
+    },
+    "identityDetails": {
+      "documentType": "PASSPORT",
+      "documentNumber": "CY77104829",
+      "issuingCountry": "CY",
+      "issueDate": "2014-03-16",
+      "expiryDate": "2024-03-15",
+      "fullNameOnDocument": "Viktor Petrov",
+      "dateOfBirthOnDocument": "1968-11-03",
+      "taxId": "CY-10498271K"
+    },
+    "addressDetails": {
+      "line1": "19 Makarios Avenue",
+      "line2": "Suite 802",
+      "city": "Nicosia",
+      "postalCode": "1065",
+      "country": "CY",
+      "residencySince": "2018-04-01",
+      "proofOfAddressType": "BANK_STATEMENT"
+    },
+    "employmentInfo": {
+      "employmentStatus": "BUSINESS_OWNER",
+      "occupation": "Managing Director & Beneficial Owner",
+      "employerOrCompanyName": "Meridian Commodities Trading Ltd.",
+      "industry": "Energy & Raw Materials Trading",
+      "companyRegistrationNumber": "HE-394812",
+      "annualIncomeUsd": 1450000,
+      "sourceOfFunds": "Cross-border Commodities Trading Dividends",
+      "expectedMonthlyVolumeUsd": 420000
+    },
+    "supportingDocuments": [
+      {
+        "id": "doc_003_id",
+        "type": "GOVERNMENT_ID",
+        "fileName": "viktor_petrov_passport_2014.pdf",
+        "status": "EXPIRED",
+        "uploadedAt": "2026-12-03T10:55:00Z",
+        "extractedName": "Viktor Petrov",
+        "extractedDocumentNumber": "CY77104829",
+        "notes": "Passport expired on 2024-03-15; valid government ID required."
+      },
+      {
+        "id": "doc_003_poa",
+        "type": "PROOF_OF_ADDRESS",
+        "fileName": "petrov_bank_statement_2026_11.pdf",
+        "status": "PROVIDED",
+        "uploadedAt": "2026-12-03T10:58:00Z",
+        "extractedName": "Viktor Petrov",
+        "notes": "Address matches application."
+      },
+      {
+        "id": "doc_003_corp",
+        "type": "COMPANY_REGISTRATION",
+        "fileName": "meridian_commodities_incorp.pdf",
+        "status": "PROVIDED",
+        "uploadedAt": "2026-12-03T11:00:00Z",
+        "notes": "Certificate of incorporation provided; UBO attestation pending EDD."
+      },
+      {
+        "id": "doc_003_sow",
+        "type": "SOURCE_OF_WEALTH",
+        "status": "MISSING",
+        "notes": "Enhanced Due Diligence source-of-wealth documentation required for PEP."
+      }
+    ],
+    "basicRiskIndicators": {
+      "pepStatus": true,
+      "pepDetails": "Former Deputy Minister of Energy (2015-2021); current advisor to state energy commission.",
+      "sanctionsHit": false,
+      "adverseMediaHit": true,
+      "highRiskJurisdiction": true,
+      "cashIntensiveBusiness": true,
+      "declaredRiskTier": "HIGH",
+      "watchlistsCheckedAt": "2026-12-03T11:05:00Z"
+    }
+  }
+]
